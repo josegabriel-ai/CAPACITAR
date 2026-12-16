@@ -1,0 +1,398 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  /* Overpass deriva do alfabeto das placas rodoviárias (Highway Gothic). */
+  --font-sans: "Overpass", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Overpass", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-text: var(--brand-text);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-ink-mid: var(--ink-mid);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --shadow-glow: var(--glow-shadow);
+  --shadow-card: var(--card-shadow);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Marca */
+  --brand: oklch(0.701 0.201 44.8); /* #FF6A00 */
+  --brand-light: oklch(0.778 0.151 55.4); /* #FF9A4D */
+  --brand-dark: oklch(0.608 0.186 41.2); /* #D94F00 */
+  --brand-text: oklch(0.539 0.163 41.7); /* #B84300: laranja legível como texto em fundo claro */
+  --sun: oklch(0.878 0.171 92.2); /* #FFD229 */
+  --ink: oklch(0.165 0.004 285.9); /* #0E0E10 */
+  --ink-mid: oklch(0.219 0.006 285.9); /* #1A1A1D */
+  --ink-soft: oklch(0.31 0.004 60);
+  --paper: oklch(0.97 0.001 106);
+
+  --background: oklch(1 0 0);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--ink);
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper);
+  --muted-foreground: oklch(0.46 0.003 60);
+  --accent: var(--sun);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9 0.002 60);
+  --input: oklch(0.9 0.002 60);
+  --ring: var(--brand);
+  --glow-shadow: 0 18px 40px -16px color-mix(in oklab, var(--brand) 70%, transparent);
+  --card-shadow:
+    0 2px 4px oklch(0 0 0 / 0.08), 0 12px 24px -8px oklch(0 0 0 / 0.16),
+    0 40px 64px -32px oklch(0 0 0 / 0.35);
+  --chart-1: var(--brand);
+  --chart-2: var(--sun);
+  --chart-3: var(--brand-dark);
+  --chart-4: var(--brand-light);
+  --chart-5: oklch(0.55 0 0);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: oklch(0.94 0.002 60);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--brand);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--ink);
+  --foreground: oklch(0.985 0 0);
+  --card: var(--ink-mid);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: var(--ink-mid);
+  --popover-foreground: oklch(0.985 0 0);
+  --secondary: var(--ink-soft);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: var(--ink-soft);
+  --muted-foreground: oklch(0.75 0.002 60);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --sidebar: var(--ink-mid);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--ink-soft);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--brand);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--brand);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Foco sempre visível: preto contrasta com branco, amarelo e laranja */
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--ink);
+  }
+}
+
+/* Faixa tracejada de estrada */
+@utility road-dash {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--road-dash, var(--brand)) 0 34px,
+    transparent 34px 62px
+  );
+}
+
+/* Título de seção */
+@utility heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ---------- Entrada ao rolar (somente CSS; sem JS, o conteúdo fica visível) ---------- */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+/* ---------- Hero ---------- */
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* As placas caem do pórtico e balançam até parar */
+@keyframes sign-swing {
+  0% {
+    opacity: 0;
+    transform: rotateX(-82deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  34% {
+    transform: rotateX(30deg);
+  }
+  54% {
+    transform: rotateX(-16deg);
+  }
+  72% {
+    transform: rotateX(8deg);
+  }
+  87% {
+    transform: rotateX(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-scroll {
+  to {
+    transform: translate3d(0, var(--depth, 60px), 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: intro-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0) * 90ms + 80ms);
+  }
+  .photo-in {
+    animation: photo-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sign-swing {
+    animation: sign-swing 2.4s ease-in-out both;
+    animation-delay: calc(var(--d, 0) * 160ms + 350ms);
+  }
+  /* Camadas do hero em velocidades diferentes ao rolar (só em telas grandes) */
+  @media (min-width: 64rem) {
+    @supports (animation-timeline: scroll()) {
+      .hero-depth {
+        animation: hero-scroll linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+  }
+}
+
+/* ---------- Peças 3D ---------- */
+
+/* Placa em losango: a variável --s é o lado do quadrado */
+.sign {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--s) * 1.42);
+  height: calc(var(--s) * 1.42);
+  transform-style: preserve-3d;
+}
+.sign-plate {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 14%;
+  rotate: 45deg;
+}
+
+/* Brilho que acompanha o mouse nos cards 3D */
+@utility tilt-glare {
+  background: radial-gradient(
+    380px circle at var(--gx, 50%) var(--gy, 0%),
+    color-mix(in oklab, var(--brand) 24%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Botão com varredura de luz */
+@utility btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / 0.45) 50%, transparent 65%);
+    transform: translateX(-120%);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &::after {
+      transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    &:hover::after {
+      transform: translateX(120%);
+    }
+  }
+}
+
+/* Menu móvel: abre e fecha com altura animada */
+.menu-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.menu-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+/* Sem rolagem lateral */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tilt {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
