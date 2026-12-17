@@ -7,11 +7,10 @@ import { Gallery } from "@/components/site/Gallery";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Services } from "@/components/site/Services";
-import { Testimonials } from "@/components/site/Testimonials";
 
-const title = "AUTO ESCOLA CAPACITAR — Sua habilitação começa aqui";
+const title = "Escola de Trânsito Capacitar — Sua habilitação começa aqui";
 const description =
-  "Primeira habilitação A, B e AB, adição de categoria, renovação, troca da provisória, 2ª via da CNH e curso teórico online. Fale com a AUTO ESCOLA CAPACITAR pelo WhatsApp.";
+  "Primeira habilitação A, B e AB, adição de categoria, renovação, troca da provisória, 2ª via da CNH e curso teórico online. Fale com a Escola de Trânsito Capacitar pelo WhatsApp.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -39,7 +38,6 @@ function Index() {
         <About />
         <Differentials />
         <Gallery />
-        <Testimonials />
         <CallToAction />
       </main>
       <Footer />

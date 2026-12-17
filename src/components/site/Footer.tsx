@@ -9,7 +9,7 @@ export function Footer() {
       <div className="road-dash absolute inset-x-0 top-0 [--road-dash:white]" aria-hidden />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1fr_1.6fr] lg:grid-cols-[1.1fr_0.6fr_1.8fr]">
         <div>
-          <Logo />
+          <Logo imgClassName="h-16 sm:h-20 lg:h-20" />
           <p className="mt-6 max-w-sm leading-relaxed text-ink/80">
             Formação de condutores responsáveis, preparados e conscientes.
           </p>
@@ -55,7 +55,7 @@ export function WhatsAppFloat() {
       href={whatsappLink(messages.contato)}
       {...external}
       aria-label="Abrir conversa no WhatsApp"
-      className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-brand text-ink shadow-glow ring-4 ring-white transition duration-300 hover:-translate-y-1 hover:scale-110"
+      className="fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_18px_40px_-16px_rgb(37_211_102/0.7)] ring-4 hover:bg-[#1EBE5A] ring-white transition duration-300 hover:-translate-y-1 hover:scale-110"
     >
       <WhatsAppIcon className="size-7" />
     </a>

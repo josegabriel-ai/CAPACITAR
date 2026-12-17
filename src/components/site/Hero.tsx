@@ -40,6 +40,14 @@ export function Hero() {
         </div>
       </div>
 
+      {/* Marca d'água: "CAPACITAR" só com contorno, atrás do conteúdo */}
+      <span
+        aria-hidden
+        className="hero-watermark pointer-events-none absolute inset-x-0 bottom-[3.5rem] -z-20 text-center select-none lg:bottom-[-0.12em]"
+      >
+        CAPACITAR
+      </span>
+
       {/* Plano 2: placas 3D penduradas, mais perto da câmera (só em telas grandes) */}
       <div
         className="hero-depth pointer-events-none absolute top-[4.6rem] right-[max(2rem,calc(50vw-40rem))] z-10 hidden gap-[1.2vw] [perspective:1100px] lg:flex"

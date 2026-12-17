@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- All site copy, services, differentials, gallery items, testimonials and contact data live in `src/content/site.ts`; section components in `src/components/site/` only render it. Why: the owner edits content by chat, so one file must hold it.
+- All site copy, services, differentials, gallery items and contact data live in `src/content/site.ts`; section components in `src/components/site/` only render it. Why: the owner edits content by chat, so one file must hold it.
 - Every contact button builds its URL with `whatsappLink()` from `src/content/site.ts`. Why: the number changes in one place.
 - Single-page site: sections are anchors on `/` (`src/routes/index.tsx`). Why: the owner asked for one institutional landing page.
 - Scroll-in animation uses the CSS-only `reveal` utility in `src/styles.css` (no JS observers). Why: content stays visible without JS and with reduced motion.

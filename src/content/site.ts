@@ -1,5 +1,5 @@
-// Conteúdo do site. Edite aqui textos, serviços, diferenciais, fotos e depoimentos.
-import heroImg from "@/assets/hero.webp";
+// Conteúdo do site. Edite aqui textos, serviços, diferenciais e fotos.
+import heroImg from "@/assets/hero-corrigido.webp";
 import fachadaUnoImg from "@/assets/fachada-uno.webp";
 import fachadaGolImg from "@/assets/fachada-gol.webp";
 import frotaImg from "@/assets/frota-carros.webp";
@@ -13,7 +13,7 @@ import aprovado3Img from "@/assets/aprovado-3.webp";
 import aprovado4Img from "@/assets/aprovado-4.webp";
 
 export const company = {
-  name: "AUTO ESCOLA CAPACITAR",
+  name: "Escola de Trânsito Capacitar",
   shortName: "Capacitar",
   whatsappNumber: "5566996922805",
   whatsappDisplay: "(66) 99692-2805",
@@ -55,8 +55,8 @@ export function serviceMessage(service: Pick<Service, "name">): string {
 }
 
 export const messages = {
-  contato: "Olá! Vim pelo site da AUTO ESCOLA CAPACITAR e gostaria de mais informações.",
-  matricula: "Olá! Vim pelo site e quero me matricular na AUTO ESCOLA CAPACITAR.",
+  contato: "Olá! Vim pelo site da Escola de Trânsito Capacitar e gostaria de mais informações.",
+  matricula: "Olá! Vim pelo site e quero me matricular na Escola de Trânsito Capacitar.",
   comecar: "Olá! Quero conquistar minha habilitação. Como faço para começar na Capacitar?",
 } as const;
 
@@ -65,14 +65,13 @@ export const navLinks = [
   { label: "Sobre", href: "#sobre" },
   { label: "Diferenciais", href: "#diferenciais" },
   { label: "Galeria", href: "#galeria" },
-  { label: "Depoimentos", href: "#depoimentos" },
   { label: "Contato", href: "#contato" },
 ] as const;
 
 export const hero = {
   image: heroImg,
   imageAlt: "Automóvel e motocicleta em uma estrada ao pôr do sol",
-  title: "Orientação e Segurança em cada etapa da sua Habilitação",
+  title: "Orientação e Confiança em cada etapa da sua Habilitação",
   subtitle:
     "Prepare-se para conquistar sua habilitação com quem entende de formação, segurança e direção.",
   primaryCta: "Quero me matricular",
@@ -231,17 +230,17 @@ export const services: Service[] = [
 export const about = {
   image: fachadaUnoImg,
   imageAlt:
-    "Carro de aula da Capacitar estacionado em frente à fachada laranja com o logo da autoescola",
+    "Carro de aula da Capacitar estacionado em frente à fachada laranja com o logo da escola",
   imageWidth: 1143,
   imageHeight: 1078,
   imageFocus: "object-left-top",
-  title: "Muito mais que uma autoescola. Uma preparação para a vida.",
+  title: "Muito mais que uma escola de trânsito. Uma preparação para a vida.",
   paragraphs: [
-    "A AUTO ESCOLA CAPACITAR é comprometida com a formação de condutores responsáveis, preparados e conscientes.",
+    "A Escola de Trânsito Capacitar é comprometida com a formação de condutores responsáveis, preparados e conscientes.",
     "Aqui, aprender a dirigir vai além de conquistar um documento: é desenvolver atenção, respeito e segurança para cada trajeto, todos os dias.",
   ],
   pillars: ["Responsáveis", "Preparados", "Conscientes"],
-  badge: { label: "Formação", text: "Segurança e direção" },
+  badge: { label: "Formação", text: "Preparo e direção" },
   button: "Converse com a nossa equipe",
 };
 
@@ -290,7 +289,7 @@ export type GalleryItem = {
 // e mude o import no topo deste arquivo. Sem imagens ilustrativas, apague o texto de "notice".
 export const galleryIntro = {
   title: "Conheça a Capacitar por dentro.",
-  notice: "Parte das imagens é ilustrativa. Em breve, mais fotos reais da autoescola.",
+  notice: "Parte das imagens é ilustrativa. Em breve, mais fotos reais da escola.",
 };
 
 export const gallery: GalleryItem[] = [
@@ -399,25 +398,6 @@ export const approvedStudents: GalleryItem[] = [
     alt: "Aluno de camisa polo cinza com a placa Passei no Exame em frente ao carro da Capacitar",
     span: "",
     focus: "object-[50%_40%]",
-  },
-];
-
-// Depoimentos demonstrativos. Substitua pelos reais quando a empresa enviar.
-export const testimonials = [
-  {
-    name: "Nome do aluno",
-    detail: "Categoria B",
-    text: "Este é um texto de exemplo. Aqui vai aparecer o depoimento real de um aluno contando como foi sua experiência na Capacitar.",
-  },
-  {
-    name: "Nome da aluna",
-    detail: "Categoria AB",
-    text: "Espaço reservado para uma avaliação verdadeira. O conteúdo será substituído assim que a autoescola enviar os depoimentos.",
-  },
-  {
-    name: "Nome do aluno",
-    detail: "Categoria A",
-    text: "Exemplo de depoimento. Em breve, a opinião de quem conquistou a habilitação com a Capacitar estará aqui.",
   },
 ];
 

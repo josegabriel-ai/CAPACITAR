@@ -55,14 +55,14 @@ export function Header() {
           : "border-transparent",
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 sm:px-8 lg:py-2">
         <a
           href="#inicio"
-          aria-label="AUTO ESCOLA CAPACITAR — início"
+          aria-label="Escola de Trânsito Capacitar — início"
           onClick={() => setOpen(false)}
-          className="rounded-xl"
+          className="flex shrink-0 rounded-xl"
         >
-          <Logo />
+          <Logo className="rounded-xl px-3 py-1 lg:px-4" imgClassName="h-10 lg:h-12" />
         </a>
 
         <nav className="hidden items-center lg:flex" aria-label="Principal">

@@ -311,6 +311,18 @@
   }
 }
 
+/* Marca d'água do hero: letras grandes, só contorno, quase transparentes */
+.hero-watermark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 15.5vw, 18rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 16%, transparent);
+}
+
 /* ---------- Peças 3D ---------- */
 
 /* Placa em losango: a variável --s é o lado do quadrado */
