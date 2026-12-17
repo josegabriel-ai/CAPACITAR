@@ -71,9 +71,9 @@ export const navLinks = [
 export const hero = {
   image: heroImg,
   imageAlt: "Automóvel e motocicleta em uma estrada ao pôr do sol",
-  title: "Orientação e Confiança em cada etapa da sua Habilitação",
+  title: "Orientação e Segurança em cada etapa da sua Habilitação",
   subtitle:
-    "Prepare-se para conquistar sua habilitação com quem entende de formação, segurança e direção.",
+    "Prepare-se para conquistar sua habilitação com quem entende de formação, confiança e direção.",
   primaryCta: "Quero me matricular",
   secondaryCta: "Conheça nossos serviços",
 };
